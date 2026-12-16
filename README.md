@@ -10,7 +10,7 @@ Chapter-by-chapter beginner-friendly Python examples showing how to safely integ
 
 | Time | Chapter | File | What Students Learn |
 |---|---|---|---|
-| 00–05 min | Setup | `.env`, `requirements.txt` | Start toy APIs, install packages, verify Groq key |
+| 00–05 min | Setup | `.env`, `pyproject.toml` | Start toy APIs, sync `uv` environment, verify Groq key |
 | 05–10 min | Chapter 1 | `ch01_rest_orders.py` | Call REST API (`httpx`), strip PII & bloated ERP fields with Pydantic |
 | 10–15 min | Chapter 2 | `ch02_graphql_catalog.py` | Call GraphQL using allowlisted queries + catch `errors[]` inside HTTP `200 OK` |
 | 15–20 min | Chapter 3 | `ch03_soap_refunds.py` | Call SOAP/WSDL via `zeep` + WS-Security, catch `ResultCd="E"`, convert cents -> USD, test `ClientRef` idempotency |
@@ -21,22 +21,14 @@ Chapter-by-chapter beginner-friendly Python examples showing how to safely integ
 
 ## Setup
 
-### 1. Create and activate a virtual environment
+### 1. Install `uv` (if not already installed)
+
+Follow the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+### 2. Sync dependencies and create `.venv`
 
 ```bash
-python -m venv .venv
-
-# Windows (PowerShell)
-.venv\Scripts\Activate.ps1
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ### 3. Add your Groq API key (needed for Chapter 5)
@@ -56,11 +48,11 @@ Edit `.env` and paste your `GROQ_API_KEY` from [console.groq.com/keys](https://c
 ## Run Chapter by Chapter
 
 ```bash
-python ch01_rest_orders.py
-python ch02_graphql_catalog.py
-python ch03_soap_refunds.py
-python ch04_langchain_tools.py
-python ch05_ecommerce_agent.py
+uv run ch01_rest_orders.py
+uv run ch02_graphql_catalog.py
+uv run ch03_soap_refunds.py
+uv run ch04_langchain_tools.py
+uv run ch05_ecommerce_agent.py
 ```
 
 ## Example Prompts to Try in Chapter 5
